@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --dark-pink: #c9184a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #ffd1dc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            border: 2px solid white;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .nickname {
+            color: var(--primary-pink);
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .letter-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 25px;
+            text-align: center;
+            padding: 20px;
+            background: var(--soft-pink);
+            border-radius: 15px;
+            border: 1px dashed var(--primary-pink);
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            font-weight: 600;
+            min-width: 100px;
+        }
+
+        #yesBtn {
+            background-color: var(--primary-pink);
+            color: white;
+            z-index: 100;
+        }
+
+        #noBtn {
+            background-color: #fb6f92;
+            color: white;
+            position: absolute;
+            left: 55%;
+        }
+
+        .heart {
+            position: fixed;
+            color: var(--primary-pink);
+            pointer-events: none;
+            animation: float 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        #success {
+            display: none;
+        }
+
+        .gif-container img {
+            width: 150px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div id="content-view">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWp0eW90eW90eW90eW90eW90eW90eW90eW90eW90eW90JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v46Y8Y7b13p0U9e9uL/giphy.gif" alt="Cute Cat">
+            </div>
+            <h1 id="displayName">Hey Junior!</h1>
+            <span class="nickname" id="displayNickname">Thangapulla ❤️</span>
+            
+            <div class="letter-content" id="displayLetter">
+                My love, every single day I wake up feeling grateful because I have you in my life. You are my world.
+            </div>
+
+            <p style="font-weight: 600; color: #555;">Will you be my Valentine?</p>
+            
+            <div class="btn-container">
+                <button id="yesBtn" onclick="celebrate()">YES</button>
+                <button id="noBtn" onmouseover="dodge()" onclick="dodge()">No</button>
+            </div>
+        </div>
+
+        <div id="success">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHR5bmZ6Z3R5bmZ6Z3R5bmZ6Z3R5bmZ6Z3R5bmZ6Z3R5bmZ6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/L40vR3tQpS77U8pE9U/giphy.gif" alt="Happy">
+            </div>
+            <h1>I Knew You'd Say Yes!</h1>
+            <p>I love you forever, Junior! ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Setup Defaults and URL Overrides
+        const params = new URLSearchParams(window.location.search);
+        
+        const receiver = params.get('receiver') || "Junior";
+        const nickname = params.get('nickname') || "Thangapulla ❤️";
+        const letter = params.get('letter1') || "My love, every single day I wake up feeling grateful because I have you in my life. You are not just a part of my world — you are my world. I promise to stand by you forever.";
+
+        // 2. Apply to HTML
+        document.getElementById('displayName').innerText = `Hey ${receiver}!`;
+        document.getElementById('displayNickname').innerText = nickname;
+        document.getElementById('displayLetter').innerText = letter;
+
+        // 3. The "No" Button Dodge Logic
+        function dodge() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.querySelector('.container');
+            
+            // Stay within the container boundaries
+            const maxX = container.clientWidth - noBtn.clientWidth;
+            const maxY = container.clientHeight - noBtn.clientHeight;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // 4. Celebration Logic
+        function celebrate() {
+            document.getElementById('content-view').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            
+            setInterval(createHeart, 200);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
